@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Ethics Principles | Interactive Guide</title>
+  <style>
+
+    :root{
+      --bg:#050816;
+      --panel:rgba(255,255,255,.10);
+      --panel2:rgba(255,255,255,.16);
+      --line:rgba(255,255,255,.22);
+      --text:#ffffff;
+      --muted:#cbd5e1;
+      --cyan:#22d3ee;
+      --blue:#60a5fa;
+      --green:#86efac;
+      --yellow:#fde68a;
+      --red:#fecaca;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(64, 165, 223, 0.18), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(42, 55, 78, 0.2), transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(158, 189, 246, 0.13), transparent 28%),
+        #06080C;
+    }
+    .noise{
+      position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.07;
+      background-image:linear-gradient(rgba(255,255,255,.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px);
+      background-size:48px 48px;
+    }
+    nav{
+      position:fixed; top:0; left:0; right:0; z-index:20;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:14px 7%;
+      background:rgba(2,6,23,.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .brand{font-weight:800; letter-spacing:.02em}
+    .brand span{color:var(--cyan)}
+    .navlinks{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .navlinks a{
+      color:#dbeafe; text-decoration:none; font-size:.84rem;
+      padding:8px 10px; border-radius:999px; transition:.25s;
+    }
+    .navlinks a:hover{background:rgba(34,211,238,.16); color:#fff}
+    section{
+      min-height:100vh;
+      padding:96px 7% 72px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .cover,.ending{text-align:center; align-items:center}
+    .cover{
+      background:radial-gradient(circle at top right, rgba(34,211,238,.32), transparent 35%);
+    }
+    h1{
+      font-size:clamp(3.4rem, 8vw, 7.2rem);
+      line-height:.94;
+      letter-spacing:-.055em;
+      max-width:1050px;
+    }
+    h2{
+      font-size:clamp(2.35rem, 5.4vw, 5rem);
+      line-height:1.03;
+      letter-spacing:-.04em;
+      max-width:950px;
+    }
+    h3{line-height:1.25}
+    .cyan{color:var(--cyan)}
+    .subtitle{
+      margin-top:28px;
+      max-width:760px;
+      font-size:clamp(1.08rem, 2vw, 1.35rem);
+      color:var(--muted);
+    }
+    .hero-actions{display:flex; gap:14px; margin-top:40px; flex-wrap:wrap; justify-content:center}
+    .btn{
+      border:none; cursor:pointer; text-decoration:none;
+      padding:13px 20px; border-radius:999px; color:white;
+      background:linear-gradient(135deg,#06b6d4,#2563eb);
+      box-shadow:0 12px 35px rgba(37,99,235,.28);
+      font-weight:700;
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:none;
+      color:#dbeafe;
+    }
+    .overview{
+      margin-top:54px;
+      display:grid;
+      grid-template-columns:repeat(6, minmax(110px,1fr));
+      gap:12px;
+      width:min(1050px,100%);
+    }
+    .overview a{
+      text-decoration:none; color:white; text-align:left;
+      padding:15px; border-radius:20px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      transition:.25s;
+    }
+    .overview a:hover{transform:translateY(-6px); background:rgba(255,255,255,.14)}
+    .overview b{display:block; color:var(--cyan); font-size:1.4rem}
+    .overview span{display:block; font-size:.78rem; line-height:1.25; color:#e2e8f0; margin-top:6px}
+    .principle{
+      background:linear-gradient(135deg, var(--a), var(--b));
+    }
+    .number{
+      position:absolute; right:5%; top:8%;
+      font-size:clamp(7rem, 18vw, 14rem);
+      font-weight:950; opacity:.10; line-height:1;
+    }
+    .content{position:relative; z-index:2; max-width:1180px}
+    .label{
+      display:flex; align-items:center; gap:16px; margin-bottom:24px;
+      letter-spacing:.23em; text-transform:uppercase; font-size:.78rem;
+      color:rgba(255,255,255,.82);
+    }
+    .label:before{content:""; width:58px; height:2px; background:white; display:block}
+    .desc{
+      margin-top:26px; max-width:830px;
+      font-size:clamp(1.04rem, 1.8vw, 1.28rem);
+      color:rgba(255,255,255,.91);
+    }
+    .page-grid{
+      margin-top:42px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:22px;
+      align-items:start;
+    }
+    .glass{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.20);
+      backdrop-filter:blur(16px);
+      border-radius:28px;
+      box-shadow:0 22px 70px rgba(0,0,0,.2);
+    }
+    .summary-card{padding:26px}
+    .summary-card h3{font-size:1.1rem; margin-bottom:12px; color:#fff}
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .chip{
+      padding:8px 11px; border-radius:999px;
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.18);
+      color:#eef2ff; font-size:.82rem;
+    }
+    details{
+      margin-top:16px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer; padding:15px 17px; font-weight:800;
+      list-style:none; display:flex; justify-content:space-between; gap:10px;
+    }
+    summary:after{content:"+"; color:var(--cyan); font-size:1.25rem}
+    details[open] summary:after{content:"–"}
+    details p, details ul{padding:0 17px 17px; color:#e2e8f0}
+    details ul{padding-left:34px}
+    .score-card{padding:20px}
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+    .tab{
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.10);
+      color:white; cursor:pointer;
+      padding:9px 12px; border-radius:999px;
+      font-weight:800; font-size:.84rem;
+    }
+    .tab.active{background:white; color:#0f172a}
+    .score-content{
+      background:rgba(2,6,23,.24);
+      border:1px solid rgba(255,255,255,.16);
+      padding:20px; border-radius:20px;
+      min-height:172px;
+    }
+    .score-content h3{margin-bottom:10px}
+    .score-content p{color:#edf2ff}
+    .micro{
+      margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    }
+    .micro div{
+      padding:13px; border-radius:16px; background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:.82rem;
+    }
+    .checker{
+      margin-top:54px; width:min(920px,100%); padding:28px;
+      text-align:left;
+    }
+    .checker h3{font-size:1.6rem}
+    .checkrow{
+      display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center;
+      padding:14px 0; border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .checkrow:last-child{border-bottom:none}
+    .checkrow label{color:#e2e8f0}
+    input[type=checkbox]{width:22px;height:22px;accent-color:#22d3ee}
+    .result{
+      margin-top:18px; padding:16px; border-radius:18px;
+      background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.28);
+      color:#ecfeff; font-weight:800;
+    }
+    .progressbar{
+      margin-top:18px; height:12px; background:rgba(255,255,255,.13);
+      border-radius:999px; overflow:hidden;
+    }
+    .progressbar span{
+      display:block; width:0%; height:100%; background:linear-gradient(90deg,#22d3ee,#60a5fa);
+      transition:.3s;
+    }
+    @media (max-width:980px){
+      nav{position:sticky; padding:12px 5%}
+      .navlinks{display:none}
+      .overview{grid-template-columns:repeat(2,1fr)}
+      .page-grid{grid-template-columns:1fr}
+      .micro{grid-template-columns:1fr}
+      section{padding:72px 6%}
+    }
+
+    .logo1 {
+      position: absolute;
+      top: 80px;
+      left: 20px;
+      border-radius: 20px;
+    }
+
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 20px;
+      border-radius: 20px;
+    }
+
+    .image1 {
+      background-image:url(./image/背4.png);
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+  </style>
+</head>
+<body>
+<div class="noise"></div>
+
+<nav>
+  <div class="brand">AI Ethics <span>Guide</span></div>
+  <div class="navlinks">
+    <a href="#p1">01</a><a href="#p2">02</a><a href="#p3">03</a>
+    <a href="#p4">04</a><a href="#p5">05</a><a href="#p6">06</a>
+    <a href="#check">Checklist</a>
+  </div>
+</nav>
+
+<div class="image1">
+  <section class="cover" id="top">
+    <h1>AI Ethics <span class="cyan">Principles</span></h1>
+  <p class="subtitle">A polished, interactive guide for evaluating AI tools through critical thinking, privacy, compassion, the common good, accountability, and transparency.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#p1">Start Exploring</a>
+    <a class="btn secondary" href="#check">Use Quick Checklist</a>
+  </div>
+  <div class="overview">
+    <a href="#p1"><b>01</b><span>Think critically</span></a>
+    <a href="#p2"><b>02</b><span>Protect privacy</span></a>
+    <a href="#p3"><b>03</b><span>Care with compassion</span></a>
+    <a href="#p4"><b>04</b><span>Serve common good</span></a>
+    <a href="#p5"><b>05</b><span>Stay accountable</span></a>
+    <a href="#p6"><b>06</b><span>Be transparent</span></a>
+  </div>
+  <img class="logo1" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+</div>
+
+
+<section class="cover" style="min-height:85vh; ">
+  <h2>Using the AI Ethics Principles as a <span class="cyan">Decision Tool</span></h2>
+  <p class="subtitle">This scoring framework helps evaluate whether an AI system aligns with ethical standards in education, research, and professional practice.</p>
+
+  <div class="checker glass" style="margin-top:42px; text-align:left;">
+    <h3 style="margin-bottom:18px;">How to use the scoring system</h3>
+
+    <div class="checkrow"><label>1. Select the AI tool or system you want to evaluate.</label></div>
+    <div class="checkrow"><label>2. Review each of the 6 AI Ethics Principles.</label></div>
+    <div class="checkrow"><label>3. Decide whether the tool is Emerging, Developing, or Leading.</label></div>
+    <div class="checkrow"><label>4. Add the total score to determine ethical readiness.</label></div>
+
+    <div style="margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+      <div class="card" style="min-height:auto;">
+        <h3 class="emerging">0 Point · Emerging</h3>
+        <p>Ethical principles are mostly absent or poorly supported.</p>
+      </div>
+
+      <div class="card" style="min-height:auto;">
+        <h3 class="developing">0.5 Point · Developing</h3>
+        <p>Some ethical safeguards exist, but important areas still need improvement.</p>
+      </div>
+
+      <div class="card" style="min-height:auto;">
+        <h3 class="leading">1 Point · Leading</h3>
+        <p>Ethical principles are fully integrated into the AI system and workflow.</p>
+      </div>
+    </div>
+
+    <div class="result" style="margin-top:26px;">
+      Total Score Range: 0–6 · Recommended passing ethical threshold: 4+
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<!-- Principle template sections -->
+  <section class="principle" id="p1" style="--a:#00F3FF;--b:#136266; background-image: url(./image/背3.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%; ">
+  <div class="number">01</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Thinking Critically with Discernment</h2>
+    <p class="desc">Before using AI, ask whether it strengthens human reasoning. AI can support writing, research, accessibility, training, and data analysis, but it should not replace human judgment.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Use AI as a thinking partner, not as the thinker. Evaluate the input, output, algorithm, and tool before relying on it.</p>
+        <div class="chips"><span class="chip">Human judgment</span><span class="chip">Research support</span><span class="chip">Accessibility</span><span class="chip">Data analysis</span></div>
+        <details><summary>Possible applications</summary><ul><li>Improve communication, editing, and formatting.</li><li>Assist research, while keeping human authorship.</li><li>Improve accessibility and presentation of digital content.</li><li>Support training and job preparedness.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p1">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool does not enhance human reasoning and may replace reasoning or critical thinking.</p></div>
+        <div class="micro"><div>Ask: Am I still thinking?</div><div>Check: Can I explain the output?</div><div>Goal: AI supports judgment.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="principle" id="p2" style="--a:#8A2BE2;--b:#8697a7; background-image: url(./image/背6.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;">
+  <div class="number">02</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Value Individuals’ Privacy</h2>
+    <p class="desc">Protect personally identifiable information, sensitive records, and confidential data. AI use should follow privacy policies, procurement review, and applicable laws.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Do not upload private, sensitive, confidential, or restricted information into AI tools unless the tool has been reviewed and approved with safeguards.</p>
+        <div class="chips"><span class="chip">PII protection</span><span class="chip">Data safeguards</span><span class="chip">FERPA</span><span class="chip">Confidentiality</span></div>
+        <details><summary>Possible applications</summary><ul><li>Follow procurement and contract review policies.</li><li>Review tools before processing sensitive data.</li><li>Limit AI tools to enforceable data storage and processing standards.</li><li>Confirm data use, sharing, and storage practices.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p2">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool does not indicate it safeguards personally identifiable information.</p></div>
+        <div class="micro"><div>Ask: Is this private?</div><div>Check: Is storage clear?</div><div>Goal: Data stays protected.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="principle" id="p3" style="--a:#32FF73;--b:#267e42; background-image: url(./image/背5.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;">
+  <div class="number">03</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Care for Each Individual with Compassion</h2>
+    <p class="desc">AI should support the whole person. Ethical use requires fairness, transparency, bias awareness, and attention to emotional, spiritual, and physical well-being.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Use AI to understand people more holistically, not to reduce them to data points or biased predictions.</p>
+        <div class="chips"><span class="chip">Fairness</span><span class="chip">Bias check</span><span class="chip">Well-being</span><span class="chip">Access equity</span></div>
+        <details><summary>Possible applications</summary><ul><li>Evaluate bias in AI outputs.</li><li>Consider multiple tools to reduce implied bias.</li><li>Assess consumer and community well-being.</li><li>Mitigate inequities in access to approved AI tools.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p3">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool was not trained to ensure outcomes are transparent, fair, and unbiased.</p></div>
+        <div class="micro"><div>Ask: Who may be harmed?</div><div>Check: Is bias considered?</div><div>Goal: Support flourishing.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="principle" id="p4" style="--a:#A9AFB4;--b:#1e2422; background-image: url(./image/背7.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;">
+  <div class="number">04</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Care for the Common Good</h2>
+    <p class="desc">AI should balance individual needs with communal concerns, fair resource allocation, sustainability, and equal respect for every community member.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Responsible AI should not benefit only a few. It should expand participation while considering sustainability and access.</p>
+        <div class="chips"><span class="chip">Sustainability</span><span class="chip">Community access</span><span class="chip">Fair resources</span><span class="chip">Shared benefit</span></div>
+        <details><summary>Possible applications</summary><ul><li>Consider environmental impact and resource use.</li><li>Make AI learning accessible to the wider community.</li><li>Compare providers to broaden technology exposure.</li><li>Use AI to enlarge participation in research and teaching.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p4">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool does not support stakeholders in balancing individual and communal concerns.</p></div>
+        <div class="micro"><div>Ask: Who benefits?</div><div>Check: Is it sustainable?</div><div>Goal: Fair shared impact.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="principle" id="p5" style="--a:#FF2E60;--b:#4d0818; background-image: url(./image/背8.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;">
+  <div class="number">05</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Holding Ourselves Accountable</h2>
+    <p class="desc">People remain responsible for AI-assisted outcomes. AI content must be verified, cross-validated, auditable, and traceable.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Accountability means checking AI-derived information before using it in research, presentations, decisions, or administrative work.</p>
+        <div class="chips"><span class="chip">Verification</span><span class="chip">Traceability</span><span class="chip">Legal compliance</span><span class="chip">Purpose fit</span></div>
+        <details><summary>Possible applications</summary><ul><li>Verify AI-derived information before integrating it.</li><li>Follow privacy, research, and intellectual property rules.</li><li>Ensure correct processing and data handling.</li><li>Evaluate whether the tool functions properly for its purpose.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p5">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool is not auditable and traceable.</p></div>
+        <div class="micro"><div>Ask: Can I verify it?</div><div>Check: Is it traceable?</div><div>Goal: Responsible use.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="principle" id="p6" style="--a:#ff8a1c;--b:#753d09; background-image: url(./image/背9.png); background-repeat: no-repeat; background-size: cover; width: 100%; height: 100%;">
+  <div class="number">06</div>
+  <div class="content">
+    <div class="label">AI Ethics Principle</div>
+    <h2>Cultivating a Habit of Transparency</h2>
+    <p class="desc">AI use should be disclosed clearly. Users should understand data sources, inputs, factors, processes, and logic behind AI outputs.</p>
+    <div class="page-grid">
+      <div class="summary-card glass">
+        <h3>Core idea</h3>
+        <p>Transparency makes AI use visible, explainable, documentable, and easier for affected people to understand.</p>
+        <div class="chips"><span class="chip">Disclosure</span><span class="chip">Citation</span><span class="chip">Documentation</span><span class="chip">Explainability</span></div>
+        <details><summary>Possible applications</summary><ul><li>Include AI syllabus guidance where relevant.</li><li>Follow citation requirements when using AI.</li><li>Identify the extent of AI use in writing, research, analysis, and decisions.</li><li>Document data use, storage, sharing, and process logic.</li></ul></details>
+      </div>
+      <div class="score-card glass" data-principle="p6">
+        <div class="tabs"><button class="tab active" data-score="0">Emerging</button><button class="tab" data-score=".5">Developing</button><button class="tab" data-score="1">Leading</button></div>
+        <div class="score-content"><h3>Emerging · 0 point</h3><p>The AI tool does not provide information on what goes into the AI system.</p></div>
+        <div class="micro"><div>Ask: Is AI disclosed?</div><div>Check: Can users understand it?</div><div>Goal: Clear explanation.</div></div>
+      </div>
+    </div>
+    <div class="img">
+    </div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<section class="ending" id="check">
+  <h2>Quick AI Ethics <span class="cyan">Readiness Check</span></h2>
+  <p class="subtitle">Use this mini checklist before choosing, designing, or applying an AI tool.</p>
+  <div class="checker glass">
+    <h3>Before using AI, can you say “yes” to these?</h3>
+    <div class="checkrow"><label>AI enhances human reasoning instead of replacing critical thinking.</label><input type="checkbox"></div>
+    <div class="checkrow"><label>No private, sensitive, confidential, or restricted information is entered without approval.</label><input type="checkbox"></div>
+    <div class="checkrow"><label>The tool has been reviewed for fairness, bias, and human impact.</label><input type="checkbox"></div>
+    <div class="checkrow"><label>The use of AI supports the wider community and considers sustainability.</label><input type="checkbox"></div>
+    <div class="checkrow"><label>Outputs can be verified, audited, and traced.</label><input type="checkbox"></div>
+    <div class="checkrow"><label>AI use, data sources, and decision logic can be clearly disclosed.</label><input type="checkbox"></div>
+    <div class="progressbar"><span id="bar"></span></div>
+    <div class="result" id="result">0/6 checked · Start your ethics review.</div>
+  </div>
+  <img class="logo" src="./image/logo.png" alt="" width="140px" height="50px">
+</section>
+
+<script>
+  const scoreText = {
+    p1: {
+      0:["Emerging · 0 point","The AI tool does not enhance human reasoning and may replace reasoning or critical thinking."],
+      ".5":["Developing · 0.5 point","The AI tool inadequately enhances human reasoning or may replace human reasoning or critical thinking."],
+      1:["Leading · 1 point","The AI tool clearly enhances human reasoning and does not replace critical thinking."]
+    },
+    p2: {
+      0:["Emerging · 0 point","The AI tool does not indicate it safeguards personally identifiable information."],
+      ".5":["Developing · 0.5 point","The AI tool has insufficient safeguards for personally identifiable information."],
+      1:["Leading · 1 point","The AI tool clearly safeguards personally identifiable information to protect individuals."]
+    },
+    p3: {
+      0:["Emerging · 0 point","The AI tool was not trained to ensure outcomes are transparent, fair, and unbiased."],
+      ".5":["Developing · 0.5 point","The AI tool was insufficiently trained to ensure outcomes are transparent, fair, and unbiased."],
+      1:["Leading · 1 point","The AI tool was clearly trained to ensure outcomes are transparent, fair, unbiased, and supportive of individuals."]
+    },
+    p4: {
+      0:["Emerging · 0 point","The AI tool does not support stakeholders in balancing individual and communal concerns."],
+      ".5":["Developing · 0.5 point","The AI tool only partially supports stakeholders in balancing communal concerns, fair resource allocation, and equal respect."],
+      1:["Leading · 1 point","The AI tool fully supports stakeholders in balancing individual and communal concerns fairly and sustainably."]
+    },
+    p5: {
+      0:["Emerging · 0 point","The AI tool is not auditable and traceable."],
+      ".5":["Developing · 0.5 point","The AI tool is only incompletely auditable and traceable."],
+      1:["Leading · 1 point","The AI tool is auditable and traceable."]
+    },
+    p6: {
+      0:["Emerging · 0 point","The AI tool does not provide information on what goes into the AI system."],
+      ".5":["Developing · 0.5 point","The AI tool provides insufficient information about sources of data/input, factors, processes, or logic."],
+      1:["Leading · 1 point","The AI tool provides easy-to-understand information about data sources, factors, processes, and logic."]
+    }
+  };
+
+  document.querySelectorAll(".score-card").forEach(card => {
+    const key = card.dataset.principle;
+    const content = card.querySelector(".score-content");
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        card.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const data = scoreText[key][btn.dataset.score];
+        content.innerHTML = `<h3>${data[0]}</h3><p>${data[1]}</p>`;
+      });
+    });
+  });
+
+  const boxes = document.querySelectorAll("input[type=checkbox]");
+  const bar = document.getElementById("bar");
+  const result = document.getElementById("result");
+  function updateCheck(){
+    const checked = [...boxes].filter(b => b.checked).length;
+    bar.style.width = (checked / boxes.length * 100) + "%";
+    let msg = "Start your ethics review.";
+    if(checked >= 2) msg = "Good start · keep checking risks.";
+    if(checked >= 4) msg = "Almost ready · review the remaining gaps.";
+    if(checked === 6) msg = "Ready for responsible AI use.";
+    result.textContent = `${checked}/6 checked · ${msg}`;
+  }
+  boxes.forEach(b => b.addEventListener("change", updateCheck));
+</script>
+</body>
+</html>
